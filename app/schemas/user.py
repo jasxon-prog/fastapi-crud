@@ -14,8 +14,9 @@ class UserUpdate(UserBase):
 class UserInDBBase(UserBase):
     id: int
 
-    class Config:
-        from_attributes = True # For Pydantic v2, use from_attributes=True instead of orm_mode=True
+    model_config =  {
+        "from_attributes" : True
+    }
 
 class User(UserInDBBase):
     pass
